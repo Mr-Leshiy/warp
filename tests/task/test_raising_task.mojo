@@ -38,9 +38,6 @@ def test_raising_task_raises_after_yields() raises:
 
 
 __async def _raises_from_nested_coroutine(ctx: Context) raises -> Int:
-    # TODO: remove `@no_inline` once
-    # https://github.com/modular/modular/issues/7257 is resolved.
-    @no_inline
     __async def _raises_inner(ctx: Context) raises -> Int:
         __await suspend(ctx)
         raise Error("nested failure")
